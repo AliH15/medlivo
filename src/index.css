@@ -30,19 +30,21 @@
   html.dark h4 {
     color: #f8fafc;
   }
+}
 
-  html.dark input,
-  html.dark select,
-  html.dark textarea {
-    background-color: #0f172a !important;
-    border-color: #334155;
-    color: #f8fafc !important;
-  }
+/* Unlayered dark-mode form controls so focus:bg-white / bg-slate-50 never turn white in dark mode */
+html.dark input:not([type='radio']):not([type='checkbox']),
+html.dark select,
+html.dark textarea {
+  background-color: #0f172a !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
 
-  html.dark select option {
-    background-color: #0f172a;
-    color: #f8fafc;
-  }
+html.dark select option,
+html.dark select optgroup {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
 }
 
 @layer components {

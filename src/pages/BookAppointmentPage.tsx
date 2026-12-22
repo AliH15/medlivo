@@ -253,7 +253,7 @@ export function BookAppointmentPage() {
 
   return (
     <MainLayout>
-      <div className="border-b border-slate-100 bg-slate-50/60 py-4">
+      <div className="border-b border-slate-100 bg-slate-50/60 py-4 dark:border-slate-800 dark:bg-navy-800/60">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <Link
             to={`/doctors/${doctor.id}`}
@@ -323,8 +323,8 @@ export function BookAppointmentPage() {
                         onClick={() => handleDateChange(day.date)}
                         className={`rounded-xl border px-3 py-2.5 text-left text-xs font-semibold transition-all ${
                           isSelected
-                            ? 'border-primary-600 bg-primary-50 text-primary-700'
-                            : 'border-slate-200 bg-white text-slate-700 hover:border-primary-200'
+                            ? 'border-primary-600 bg-primary-50 text-primary-700 dark:border-primary-400 dark:bg-primary-900/50 dark:text-primary-300'
+                            : 'border-slate-200 bg-white text-slate-700 hover:border-primary-200 dark:border-slate-700 dark:bg-navy-900 dark:text-slate-200'
                         }`}
                       >
                         {formatDisplayDate(day.date)}
@@ -359,10 +359,10 @@ export function BookAppointmentPage() {
                           onClick={() => setSelectedTime(slot)}
                           className={`rounded-xl border px-3 py-2.5 text-xs font-semibold transition-all ${
                             isBooked
-                              ? 'cursor-not-allowed border-slate-100 bg-slate-100 text-slate-400 line-through'
+                              ? 'cursor-not-allowed border-slate-100 bg-slate-100 text-slate-400 line-through dark:border-slate-800 dark:bg-navy-900/50 dark:text-slate-500'
                               : isSelected
                                 ? 'border-accent-600 bg-accent-500 text-white shadow-sm'
-                                : 'border-slate-200 bg-slate-50/70 text-navy-800 hover:border-accent-300 hover:bg-accent-50'
+                                : 'border-slate-200 bg-slate-50/70 text-navy-800 hover:border-accent-300 hover:bg-accent-50 dark:border-slate-700 dark:bg-navy-900 dark:text-slate-200 dark:hover:bg-navy-700'
                           }`}
                         >
                           {slot}

@@ -82,7 +82,7 @@ export function TrackAppointmentPage() {
 
         <form
           onSubmit={handleSubmit}
-          className="mt-8 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-soft sm:flex-row"
+          className="mt-8 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-soft dark:border-slate-700 dark:bg-navy-800 sm:flex-row"
         >
           <div className="relative flex-1">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />

@@ -108,7 +108,7 @@ export function TrackAppointmentPage() {
         </form>
 
         {errorMessage && (
-          <div className="mt-6 flex items-start gap-2 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-700">
+          <div className="mt-6 flex items-start gap-2 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-700 dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-300">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{errorMessage}</span>
           </div>
@@ -116,12 +116,12 @@ export function TrackAppointmentPage() {
 
         {record && (
           <div className="card-surface mt-8 space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 dark:border-slate-700">
               <div>
                 <span className="text-xs font-semibold uppercase tracking-wide text-slate-400">
                   Appointment ID
                 </span>
-                <p className="font-mono text-xl font-extrabold text-navy-900">
+                <p className="font-mono text-xl font-extrabold text-navy-900 dark:text-white">
                   {record.appointment_code}
                 </p>
               </div>
@@ -130,20 +130,20 @@ export function TrackAppointmentPage() {
 
             <div className="grid gap-4 text-sm sm:grid-cols-2">
               <div className="flex items-start gap-2.5">
-                <UserCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary-600" />
+                <UserCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary-600 dark:text-primary-400" />
                 <div>
-                  <p className="text-xs text-slate-500">Doctor</p>
-                  <p className="font-bold text-navy-900">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">Doctor</p>
+                  <p className="font-bold text-navy-900 dark:text-white">
                     {record.doctor_name} ({record.specialty})
                   </p>
                 </div>
               </div>
 
               <div className="flex items-start gap-2.5">
-                <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-accent-600" />
+                <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-accent-600 dark:text-accent-400" />
                 <div>
-                  <p className="text-xs text-slate-500">Scheduled Slot</p>
-                  <p className="font-bold text-navy-900">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">Scheduled Slot</p>
+                  <p className="font-bold text-navy-900 dark:text-white">
                     {formatDisplayDate(record.appointment_date)} at{' '}
                     {record.appointment_time}
                   </p>
@@ -151,21 +151,21 @@ export function TrackAppointmentPage() {
               </div>
 
               <div className="flex items-start gap-2.5 sm:col-span-2">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary-600" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary-600 dark:text-primary-400" />
                 <div>
-                  <p className="text-xs text-slate-500">Clinic Location</p>
-                  <p className="font-medium text-navy-800">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">Clinic Location</p>
+                  <p className="font-medium text-navy-800 dark:text-slate-200">
                     {record.clinic_address}
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center justify-between border-t border-slate-100 pt-4 text-sm">
-              <span className="text-slate-500">
-                Patient: <strong className="text-navy-900">{record.patient_name}</strong>
+            <div className="flex items-center justify-between border-t border-slate-100 pt-4 text-sm dark:border-slate-700">
+              <span className="text-slate-500 dark:text-slate-400">
+                Patient: <strong className="text-navy-900 dark:text-white">{record.patient_name}</strong>
               </span>
-              <span className="font-extrabold text-navy-900">
+              <span className="font-extrabold text-navy-900 dark:text-white">
                 PKR {record.consultation_fee_pkr.toLocaleString()}
               </span>
             </div>

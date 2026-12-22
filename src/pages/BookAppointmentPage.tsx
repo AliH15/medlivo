@@ -217,23 +217,23 @@ export function BookAppointmentPage() {
     return (
       <MainLayout>
         <section className="mx-auto max-w-2xl px-4 py-14 sm:px-6">
-          <div className="card-surface border-accent-200 p-8 text-center">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-accent-50 text-accent-600">
+          <div className="card-surface border-accent-200 p-8 text-center dark:border-accent-800/50">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-accent-50 text-accent-600 dark:bg-accent-900/40 dark:text-accent-400">
               <CheckCircle2 className="h-9 w-9" />
             </div>
 
-            <h1 className="mt-4 text-2xl font-extrabold text-navy-900 sm:text-3xl">
+            <h1 className="mt-4 text-2xl font-extrabold text-navy-900 dark:text-white sm:text-3xl">
               Appointment Request Submitted
             </h1>
-            <p className="mt-2 text-sm text-slate-600">
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
               Save your unique Appointment ID below to track status updates anytime.
             </p>
 
-            <div className="mt-6 rounded-2xl border border-primary-100 bg-primary-50/70 p-4">
-              <span className="text-xs font-semibold uppercase tracking-wider text-primary-700">
+            <div className="mt-6 rounded-2xl border border-primary-100 bg-primary-50/70 p-4 dark:border-primary-800/60 dark:bg-primary-950/60">
+              <span className="text-xs font-semibold uppercase tracking-wider text-primary-700 dark:text-primary-300">
                 Unique Appointment ID
               </span>
-              <p className="mt-1 font-mono text-2xl font-extrabold tracking-wide text-navy-900">
+              <p className="mt-1 font-mono text-2xl font-extrabold tracking-wide text-navy-900 dark:text-white">
                 {confirmedBooking.appointment_code}
               </p>
               <div className="mt-2 flex justify-center">
@@ -241,29 +241,29 @@ export function BookAppointmentPage() {
               </div>
             </div>
 
-            <div className="mt-6 space-y-2.5 rounded-2xl border border-slate-100 bg-slate-50/80 p-5 text-left text-sm">
+            <div className="mt-6 space-y-2.5 rounded-2xl border border-slate-100 bg-slate-50/80 p-5 text-left text-sm dark:border-slate-700 dark:bg-navy-900/70">
               <div className="flex justify-between gap-4">
-                <span className="text-slate-500">Doctor</span>
-                <span className="font-semibold text-navy-900">
+                <span className="text-slate-500 dark:text-slate-400">Doctor</span>
+                <span className="font-semibold text-navy-900 dark:text-white">
                   {confirmedBooking.doctor_name} ({confirmedBooking.specialty})
                 </span>
               </div>
               <div className="flex justify-between gap-4">
-                <span className="text-slate-500">Date & Time</span>
-                <span className="font-semibold text-navy-900">
+                <span className="text-slate-500 dark:text-slate-400">Date & Time</span>
+                <span className="font-semibold text-navy-900 dark:text-white">
                   {formatDisplayDate(confirmedBooking.appointment_date)} at{' '}
                   {confirmedBooking.appointment_time}
                 </span>
               </div>
               <div className="flex justify-between gap-4">
-                <span className="text-slate-500">Clinic</span>
-                <span className="text-right font-medium text-navy-800">
+                <span className="text-slate-500 dark:text-slate-400">Clinic</span>
+                <span className="text-right font-medium text-navy-800 dark:text-slate-200">
                   {confirmedBooking.clinic_address}
                 </span>
               </div>
-              <div className="flex justify-between gap-4 border-t border-slate-200 pt-2.5">
-                <span className="text-slate-500">Consultation Fee</span>
-                <span className="font-extrabold text-navy-900">
+              <div className="flex justify-between gap-4 border-t border-slate-200 pt-2.5 dark:border-slate-700">
+                <span className="text-slate-500 dark:text-slate-400">Consultation Fee</span>
+                <span className="font-extrabold text-navy-900 dark:text-white">
                   PKR {confirmedBooking.consultation_fee_pkr.toLocaleString()}
                 </span>
               </div>

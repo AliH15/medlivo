@@ -33,7 +33,7 @@ const HIGHLIGHTS = [
 
 export function WhyChooseMedlivoSection() {
   return (
-    <section id="why-medlivo" className="bg-white py-16 lg:py-20">
+    <section id="why-medlivo" className="bg-white py-16 dark:bg-navy-900 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <span className="text-xs font-bold uppercase tracking-wider text-accent-600">
@@ -42,7 +42,7 @@ export function WhyChooseMedlivoSection() {
           <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
             Healthcare Booking Built for Reliability
           </h2>
-          <p className="mt-3 text-sm text-slate-600 sm:text-base">
+          <p className="mt-3 text-sm text-slate-600 dark:text-slate-300 sm:text-base">
             Designed for patients and clinics across Pakistan with transparent PKR pricing and
             enterprise-grade security.
           </p>
@@ -59,7 +59,7 @@ export function WhyChooseMedlivoSection() {
                   <Icon className="h-6 w-6" />
                 </div>
                 <h3 className="mt-5 text-lg font-bold text-navy-900">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.description}</p>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{item.description}</p>
               </div>
             );
           })}

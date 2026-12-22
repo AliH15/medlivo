@@ -4,7 +4,7 @@ import { FEATURED_DOCTORS } from '../../data/homepageData';
 
 export function FeaturedDoctorsSection() {
   return (
-    <section className="bg-slate-50/70 py-16 lg:py-20">
+    <section className="bg-slate-50/70 py-16 dark:bg-navy-900/95 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div>
@@ -14,7 +14,7 @@ export function FeaturedDoctorsSection() {
             <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
               Top-Rated Specialists Near You
             </h2>
-            <p className="mt-2 max-w-2xl text-sm text-slate-600 sm:text-base">
+            <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-300 sm:text-base">
               Book verified doctors with transparent PKR consultation fees and real-time slot
               availability.
             </p>
@@ -48,9 +48,9 @@ export function FeaturedDoctorsSection() {
 
               <div className="flex flex-1 flex-col p-5">
                 <h3 className="text-lg font-bold text-navy-900">{doctor.fullName}</h3>
-                <p className="mt-1 text-xs font-medium text-slate-500">{doctor.qualification}</p>
+                <p className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">{doctor.qualification}</p>
 
-                <div className="mt-3 space-y-1.5 text-xs text-slate-600">
+                <div className="mt-3 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
                   <p className="flex items-center gap-1.5">
                     <Award className="h-3.5 w-3.5 shrink-0 text-accent-600" />
                     <span>{doctor.experienceYears} years experience</span>
@@ -63,12 +63,12 @@ export function FeaturedDoctorsSection() {
                   </p>
                 </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
+                <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-700">
                   <div>
                     <span className="block text-[11px] font-medium uppercase tracking-wide text-slate-400">
                       Consultation Fee
                     </span>
-                    <span className="text-base font-extrabold text-navy-900">
+                    <span className="text-base font-extrabold text-navy-900 dark:text-white">
                       PKR {doctor.consultationFeePkr.toLocaleString()}
                     </span>
                   </div>

@@ -8,7 +8,7 @@ interface MainLayoutProps {
 
 export function MainLayout({ children }: MainLayoutProps) {
   return (
-    <div className="flex min-h-screen flex-col bg-white">
+    <div className="flex min-h-screen flex-col bg-white text-navy-800 transition-colors duration-200 dark:bg-navy-900 dark:text-slate-100">
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />

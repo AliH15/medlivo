@@ -25,7 +25,7 @@ const ICON_MAP: Record<SpecialtyItem['iconName'], typeof Heart> = {
 
 export function SpecialtiesSection() {
   return (
-    <section id="specialties" className="bg-white py-16 lg:py-20">
+    <section id="specialties" className="bg-white py-16 dark:bg-navy-900 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div>
@@ -35,7 +35,7 @@ export function SpecialtiesSection() {
             <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
               Consult Top Specialists by Department
             </h2>
-            <p className="mt-2 max-w-2xl text-sm text-slate-600 sm:text-base">
+            <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-300 sm:text-base">
               Choose a medical specialty to view qualified doctors, clinic locations, and
               available appointment slots.
             </p>
@@ -63,12 +63,12 @@ export function SpecialtiesSection() {
                     <Icon className="h-6 w-6" />
                   </div>
                   <h3 className="mt-4 text-lg font-bold text-navy-900">{specialty.name}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                     {specialty.description}
                   </p>
                 </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-semibold">
+                <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-semibold dark:border-slate-700">
                   <span className="text-accent-600">{specialty.doctorCount} Doctors</span>
                   <span className="inline-flex items-center gap-1 text-primary-600 transition-transform group-hover:translate-x-0.5">
                     Explore <ArrowRight className="h-3.5 w-3.5" />

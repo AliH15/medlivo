@@ -8,7 +8,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <div className="inline-flex rounded-xl bg-white px-3 py-2">
+            <div className="inline-flex rounded-xl bg-white px-3 py-2 dark:bg-navy-800">
               <Logo />
             </div>
             <p className="mt-4 text-sm leading-relaxed text-slate-400">
@@ -34,12 +34,22 @@ export function Footer() {
               </li>
               <li>
                 <Link to="/login" className="transition-colors hover:text-accent-400">
-                  Patient Portal
+                  Patient Sign In
+                </Link>
+              </li>
+              <li>
+                <Link to="/login?portal=doctor" className="transition-colors hover:text-accent-400">
+                  Doctor Sign In
                 </Link>
               </li>
               <li>
                 <Link to="/register" className="transition-colors hover:text-accent-400">
-                  Create Account
+                  Patient Registration
+                </Link>
+              </li>
+              <li>
+                <Link to="/register-doctor" className="transition-colors hover:text-accent-400">
+                  Doctor Registration
                 </Link>
               </li>
             </ul>

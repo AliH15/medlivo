@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X, CalendarCheck2, LayoutDashboard, LogOut } from 'lucide-react';
 import { Logo } from './Logo';
+import { ThemeToggle } from './ThemeToggle';
 import { useAuth } from '../hooks/useAuth';
 
 const NAV_LINKS = [
@@ -50,7 +51,7 @@ export function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/95 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/95 backdrop-blur-md transition-colors duration-200 dark:border-slate-800 dark:bg-navy-900/95">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         <Link to="/" aria-label="Medlivo Home">
           <Logo showTagline />
@@ -62,7 +63,7 @@ export function Navbar() {
               key={item.label}
               type="button"
               onClick={() => handleNavClick(item.to)}
-              className="text-sm font-medium text-slate-600 transition-colors hover:text-primary-600"
+              className="text-sm font-medium text-slate-600 transition-colors hover:text-primary-600 dark:text-slate-300 dark:hover:text-primary-400"
             >
               {item.label}
             </button>
@@ -96,21 +97,25 @@ export function Navbar() {
               </Link>
             </>
           )}
+          <ThemeToggle />
         </div>
 
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex items-center justify-center rounded-xl border border-slate-200 p-2 text-navy-800 hover:bg-slate-50 md:hidden"
-          aria-label="Toggle navigation menu"
-          aria-expanded={mobileOpen}
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="inline-flex items-center justify-center rounded-xl border border-slate-200 p-2 text-navy-800 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-100 dark:hover:bg-navy-800"
+            aria-label="Toggle navigation menu"
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-slate-100 bg-white px-4 py-4 md:hidden">
+        <div className="border-t border-slate-100 bg-white px-4 py-4 dark:border-slate-800 dark:bg-navy-900 md:hidden">
           <div className="flex flex-col gap-2">
             {NAV_LINKS.map((item) => (
               <button

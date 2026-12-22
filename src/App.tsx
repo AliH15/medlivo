@@ -1,60 +1,124 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { Loader2 } from 'lucide-react';
 import { AuthProvider } from './context/AuthContext';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { HomePage } from './pages/HomePage';
-import { DoctorsDiscoveryPage } from './pages/DoctorsDiscoveryPage';
-import { DoctorProfilePage } from './pages/DoctorProfilePage';
-import { BookAppointmentPage } from './pages/BookAppointmentPage';
-import { TrackAppointmentPage } from './pages/TrackAppointmentPage';
-import { LoginPage } from './pages/auth/LoginPage';
-import { RegisterPage } from './pages/auth/RegisterPage';
-import { ForgotPasswordPage } from './pages/auth/ForgotPasswordPage';
-import { ResetPasswordPage } from './pages/auth/ResetPasswordPage';
-import { PatientDashboardPage } from './dashboards/patient/PatientDashboardPage';
-import { DoctorDashboardPage } from './dashboards/doctor/DoctorDashboardPage';
-import { AdminDashboardPage } from './dashboards/admin/AdminDashboardPage';
+
+const DoctorsDiscoveryPage = lazy(() =>
+  import('./pages/DoctorsDiscoveryPage').then((m) => ({
+    default: m.DoctorsDiscoveryPage,
+  }))
+);
+const DoctorProfilePage = lazy(() =>
+  import('./pages/DoctorProfilePage').then((m) => ({
+    default: m.DoctorProfilePage,
+  }))
+);
+const BookAppointmentPage = lazy(() =>
+  import('./pages/BookAppointmentPage').then((m) => ({
+    default: m.BookAppointmentPage,
+  }))
+);
+const TrackAppointmentPage = lazy(() =>
+  import('./pages/TrackAppointmentPage').then((m) => ({
+    default: m.TrackAppointmentPage,
+  }))
+);
+const LoginPage = lazy(() =>
+  import('./pages/auth/LoginPage').then((m) => ({ default: m.LoginPage }))
+);
+const RegisterPage = lazy(() =>
+  import('./pages/auth/RegisterPage').then((m) => ({
+    default: m.RegisterPage,
+  }))
+);
+const DoctorRegisterPage = lazy(() =>
+  import('./pages/auth/DoctorRegisterPage').then((m) => ({
+    default: m.DoctorRegisterPage,
+  }))
+);
+const ForgotPasswordPage = lazy(() =>
+  import('./pages/auth/ForgotPasswordPage').then((m) => ({
+    default: m.ForgotPasswordPage,
+  }))
+);
+const ResetPasswordPage = lazy(() =>
+  import('./pages/auth/ResetPasswordPage').then((m) => ({
+    default: m.ResetPasswordPage,
+  }))
+);
+const PatientDashboardPage = lazy(() =>
+  import('./dashboards/patient/PatientDashboardPage').then((m) => ({
+    default: m.PatientDashboardPage,
+  }))
+);
+const DoctorDashboardPage = lazy(() =>
+  import('./dashboards/doctor/DoctorDashboardPage').then((m) => ({
+    default: m.DoctorDashboardPage,
+  }))
+);
+const AdminDashboardPage = lazy(() =>
+  import('./dashboards/admin/AdminDashboardPage').then((m) => ({
+    default: m.AdminDashboardPage,
+  }))
+);
+
+function RouteLoader() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-white">
+      <div className="flex items-center gap-2 text-sm font-semibold text-primary-600">
+        <Loader2 className="h-5 w-5 animate-spin" />
+        Loading Medlivo...
+      </div>
+    </div>
+  );
+}
 
 export function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/doctors" element={<DoctorsDiscoveryPage />} />
-          <Route path="/doctors/:id" element={<DoctorProfilePage />} />
-          <Route path="/book" element={<BookAppointmentPage />} />
-          <Route path="/book/:id" element={<BookAppointmentPage />} />
-          <Route path="/track" element={<TrackAppointmentPage />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPage />} />
-          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-          <Route path="/reset-password" element={<ResetPasswordPage />} />
-          <Route
-            path="/dashboard/patient"
-            element={
-              <ProtectedRoute allowedRoles={['patient', 'doctor', 'admin']}>
-                <PatientDashboardPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/dashboard/doctor"
-            element={
-              <ProtectedRoute allowedRoles={['doctor', 'admin']}>
-                <DoctorDashboardPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/dashboard/admin"
-            element={
-              <ProtectedRoute allowedRoles={['admin']}>
-                <AdminDashboardPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+        <Suspense fallback={<RouteLoader />}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/doctors" element={<DoctorsDiscoveryPage />} />
+            <Route path="/doctors/:id" element={<DoctorProfilePage />} />
+            <Route path="/book" element={<BookAppointmentPage />} />
+            <Route path="/book/:id" element={<BookAppointmentPage />} />
+            <Route path="/track" element={<TrackAppointmentPage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
+            <Route path="/register-doctor" element={<DoctorRegisterPage />} />
+            <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+            <Route path="/reset-password" element={<ResetPasswordPage />} />
+            <Route
+              path="/dashboard/patient"
+              element={
+                <ProtectedRoute allowedRoles={['patient', 'doctor', 'admin']}>
+                  <PatientDashboardPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/doctor"
+              element={
+                <ProtectedRoute allowedRoles={['doctor', 'admin']}>
+                  <DoctorDashboardPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/admin"
+              element={
+                <ProtectedRoute allowedRoles={['admin']}>
+                  <AdminDashboardPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
       </BrowserRouter>
     </AuthProvider>
   );

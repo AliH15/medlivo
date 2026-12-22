@@ -27,11 +27,11 @@ export function HeroSection() {
   }
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-primary-50/80 via-white to-white pb-16 pt-12 sm:pt-16 lg:pb-24 lg:pt-20">
+    <section className="relative overflow-hidden bg-gradient-to-b from-primary-50/80 via-white to-white pb-16 pt-12 dark:from-navy-800 dark:via-navy-900 dark:to-navy-900 sm:pt-16 lg:pb-24 lg:pt-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <span className="inline-flex items-center gap-2 rounded-full border border-primary-100 bg-white px-4 py-1.5 text-xs font-semibold text-primary-700 shadow-sm">
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary-100 bg-white px-4 py-1.5 text-xs font-semibold text-primary-700 shadow-sm dark:border-slate-700 dark:bg-navy-800 dark:text-primary-300">
               <Sparkles className="h-3.5 w-3.5 text-accent-500" />
               Trusted Healthcare Platform Across Pakistan
             </span>
@@ -43,7 +43,7 @@ export function HeroSection() {
               </span>
             </h1>
 
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
               Discover PMC-verified specialists in Lahore, Karachi, Islamabad, and Rawalpindi.
               Compare transparent consultation fees in PKR and book confirmed clinic slots in
               seconds.
@@ -52,7 +52,7 @@ export function HeroSection() {
             {/* Doctor Search Bar */}
             <form
               onSubmit={handleSearch}
-              className="mt-8 rounded-2xl border border-slate-200/90 bg-white p-3 shadow-card"
+              className="mt-8 rounded-2xl border border-slate-200/90 bg-white p-3 shadow-card dark:border-slate-700 dark:bg-navy-800"
             >
               <div className="grid gap-3 md:grid-cols-12">
                 <div className="relative md:col-span-5">
@@ -108,7 +108,7 @@ export function HeroSection() {
               </div>
             </form>
 
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-slate-600 sm:text-sm">
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-slate-600 dark:text-slate-300 sm:text-sm">
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="h-4 w-4 text-accent-500" />
                 300+ Verified Specialists
@@ -127,7 +127,7 @@ export function HeroSection() {
           {/* Right visual card */}
           <div className="lg:col-span-5">
             <div className="relative mx-auto max-w-md lg:max-w-none">
-              <div className="overflow-hidden rounded-3xl border border-slate-100 bg-white p-3 shadow-card">
+              <div className="overflow-hidden rounded-3xl border border-slate-100 bg-white p-3 shadow-card dark:border-slate-800 dark:bg-navy-800">
                 <img
                   src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80"
                   alt="Doctor consulting with patient using digital health records"
@@ -136,17 +136,17 @@ export function HeroSection() {
               </div>
 
               <div className="mt-4 grid grid-cols-3 gap-3">
-                <div className="rounded-2xl border border-slate-100 bg-white p-3.5 text-center shadow-soft">
-                  <p className="text-xl font-extrabold text-primary-600">24/7</p>
-                  <p className="mt-0.5 text-xs font-medium text-slate-500">Online Booking</p>
+                <div className="rounded-2xl border border-slate-100 bg-white p-3.5 text-center shadow-soft dark:border-slate-800 dark:bg-navy-800">
+                  <p className="text-xl font-extrabold text-primary-600 dark:text-primary-400">24/7</p>
+                  <p className="mt-0.5 text-xs font-medium text-slate-500 dark:text-slate-400">Online Booking</p>
                 </div>
-                <div className="rounded-2xl border border-slate-100 bg-white p-3.5 text-center shadow-soft">
-                  <p className="text-xl font-extrabold text-accent-600">4.9★</p>
-                  <p className="mt-0.5 text-xs font-medium text-slate-500">Patient Rating</p>
+                <div className="rounded-2xl border border-slate-100 bg-white p-3.5 text-center shadow-soft dark:border-slate-800 dark:bg-navy-800">
+                  <p className="text-xl font-extrabold text-accent-600 dark:text-accent-400">4.9★</p>
+                  <p className="mt-0.5 text-xs font-medium text-slate-500 dark:text-slate-400">Patient Rating</p>
                 </div>
-                <div className="rounded-2xl border border-slate-100 bg-white p-3.5 text-center shadow-soft">
-                  <p className="text-xl font-extrabold text-navy-900">PKR</p>
-                  <p className="mt-0.5 text-xs font-medium text-slate-500">Upfront Fees</p>
+                <div className="rounded-2xl border border-slate-100 bg-white p-3.5 text-center shadow-soft dark:border-slate-800 dark:bg-navy-800">
+                  <p className="text-xl font-extrabold text-navy-900 dark:text-white">PKR</p>
+                  <p className="mt-0.5 text-xs font-medium text-slate-500 dark:text-slate-400">Upfront Fees</p>
                 </div>
               </div>
             </div>

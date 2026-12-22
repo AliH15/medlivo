@@ -10,6 +10,7 @@ import {
   Star,
 } from 'lucide-react';
 import { MainLayout } from '../layouts/MainLayout';
+import { DoctorAvatar } from '../components/DoctorAvatar';
 import { DOCTORS, UPCOMING_DATES } from '../data/doctorsData';
 import { fetchDoctors } from '../services/doctorsService';
 import type { Doctor } from '../types';
@@ -92,40 +93,40 @@ export function DoctorsDiscoveryPage() {
 
   return (
     <MainLayout>
-      <section className="border-b border-slate-100 bg-gradient-to-b from-primary-50/70 to-white py-10">
+      <section className="border-b border-slate-100 bg-gradient-to-b from-primary-50/70 to-white py-10 dark:border-slate-800 dark:from-navy-800 dark:to-navy-900">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <span className="text-xs font-bold uppercase tracking-wider text-accent-600">
+          <span className="text-xs font-bold uppercase tracking-wider text-accent-600 dark:text-accent-400">
             Doctor Discovery
           </span>
-          <h1 className="mt-1.5 text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
+          <h1 className="mt-1.5 text-3xl font-extrabold tracking-tight text-navy-900 dark:text-white sm:text-4xl">
             Find & Compare Verified Specialists
           </h1>
-          <p className="mt-2 max-w-2xl text-sm text-slate-600 sm:text-base">
+          <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-300 sm:text-base">
             Filter by specialty, city, consultation fee in PKR, and real-time available dates.
           </p>
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search by doctor name, clinic, or specialty..."
                 aria-label="Search doctors by name"
-                className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-4 text-sm text-navy-900 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
+                className="w-full rounded-xl border border-slate-200 bg-white py-3.5 pl-11 pr-4 text-base text-navy-900 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100 dark:border-slate-700 dark:bg-navy-800 dark:text-white dark:placeholder:text-slate-400"
               />
             </div>
 
             <div className="flex items-center gap-2">
-              <label htmlFor="sort-doctors" className="text-xs font-semibold text-slate-500">
+              <label htmlFor="sort-doctors" className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                 Sort by
               </label>
               <select
                 id="sort-doctors"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortOption)}
-                className="rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm font-medium text-navy-900 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
+                className="rounded-xl border border-slate-200 bg-white px-3.5 py-3.5 text-sm font-medium text-navy-900 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100 dark:border-slate-700 dark:bg-navy-800 dark:text-white"
               >
                 <option value="rating-desc">Highest Rated</option>
                 <option value="experience-desc">Most Experienced</option>
@@ -142,15 +143,15 @@ export function DoctorsDiscoveryPage() {
           {/* Filters Sidebar */}
           <aside className="lg:col-span-3">
             <div className="card-surface sticky top-24 space-y-5 p-5">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                <span className="inline-flex items-center gap-2 text-sm font-bold text-navy-900">
-                  <SlidersHorizontal className="h-4 w-4 text-primary-600" />
+              <div className="flex items-center justify-between border-b border-slate-100 pb-3 dark:border-slate-700">
+                <span className="inline-flex items-center gap-2 text-sm font-bold text-navy-900 dark:text-white">
+                  <SlidersHorizontal className="h-4 w-4 text-primary-600 dark:text-primary-400" />
                   Filters
                 </span>
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-primary-600 hover:text-primary-700"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-primary-600 hover:text-primary-700 dark:text-primary-400"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   Reset
@@ -201,14 +202,14 @@ export function DoctorsDiscoveryPage() {
               </div>
 
               <div>
-                <span className="mb-2 block text-xs font-semibold uppercase tracking-wide text-slate-500">
+                <span className="mb-2 block text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                   Consultation Fee (PKR)
                 </span>
                 <div className="space-y-1.5">
                   {FEE_FILTER_OPTIONS.map((option) => (
                     <label
                       key={option.value}
-                      className="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-slate-700 hover:bg-slate-50"
+                      className="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-navy-700/60"
                     >
                       <input
                         type="radio"
@@ -251,16 +252,16 @@ export function DoctorsDiscoveryPage() {
           {/* Results */}
           <div className="lg:col-span-9">
             <div className="mb-5 flex items-center justify-between">
-              <p className="text-sm font-medium text-slate-600">
-                Showing <span className="font-bold text-navy-900">{filteredDoctors.length}</span>{' '}
+              <p className="text-sm font-medium text-slate-600 dark:text-slate-300">
+                Showing <span className="font-bold text-navy-900 dark:text-white">{filteredDoctors.length}</span>{' '}
                 {filteredDoctors.length === 1 ? 'doctor' : 'doctors'}
               </p>
             </div>
 
             {filteredDoctors.length === 0 ? (
               <div className="card-surface py-14 text-center">
-                <p className="text-lg font-bold text-navy-900">No matching doctors found</p>
-                <p className="mt-2 text-sm text-slate-600">
+                <p className="text-lg font-bold text-navy-900 dark:text-white">No matching doctors found</p>
+                <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
                   Try clearing one of your filters or selecting another date.
                 </p>
                 <button type="button" onClick={resetFilters} className="btn-primary mt-5">
@@ -277,18 +278,18 @@ export function DoctorsDiscoveryPage() {
                       className="card-surface flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:justify-between"
                     >
                       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-                        <img
-                          src={doctor.imageUrl}
-                          alt={doctor.fullName}
-                          className="h-24 w-24 shrink-0 rounded-2xl object-cover object-top"
+                        <DoctorAvatar
+                          name={doctor.fullName}
+                          imageUrl={doctor.imageUrl}
+                          className="h-24 w-24 rounded-2xl"
                         />
 
                         <div>
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="rounded-full bg-primary-50 px-2.5 py-0.5 text-xs font-semibold text-primary-700">
+                            <span className="rounded-full bg-primary-50 px-2.5 py-0.5 text-xs font-semibold text-primary-700 dark:bg-primary-900/50 dark:text-primary-300">
                               {doctor.specialty}
                             </span>
-                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-700">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-700 dark:bg-amber-900/40 dark:text-amber-300">
                               <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
                               {doctor.rating.toFixed(1)} ({doctor.reviewCount} reviews)
                             </span>
@@ -296,25 +297,25 @@ export function DoctorsDiscoveryPage() {
 
                           <Link
                             to={`/doctors/${doctor.id}`}
-                            className="mt-2 block text-xl font-bold text-navy-900 hover:text-primary-600"
+                            className="mt-2 block text-xl font-bold text-navy-900 hover:text-primary-600 dark:text-white dark:hover:text-primary-400"
                           >
                             {doctor.fullName}
                           </Link>
-                          <p className="text-xs font-medium text-slate-500">
+                          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                             {doctor.qualification}
                           </p>
 
-                          <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600">
+                          <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600 dark:text-slate-300">
                             <span className="inline-flex items-center gap-1">
-                              <Award className="h-3.5 w-3.5 text-accent-600" />
+                              <Award className="h-3.5 w-3.5 text-accent-600 dark:text-accent-400" />
                               {doctor.experienceYears} yrs exp
                             </span>
                             <span className="inline-flex items-center gap-1">
-                              <MapPin className="h-3.5 w-3.5 text-primary-600" />
+                              <MapPin className="h-3.5 w-3.5 text-primary-600 dark:text-primary-400" />
                               {doctor.clinicName}, {doctor.city}
                             </span>
                             {nextDay && (
-                              <span className="inline-flex items-center gap-1 text-accent-700">
+                              <span className="inline-flex items-center gap-1 text-accent-700 dark:text-accent-400">
                                 <Calendar className="h-3.5 w-3.5" />
                                 Next: {formatDisplayDate(nextDay.date)} ({nextDay.slots[0]})
                               </span>
@@ -323,12 +324,12 @@ export function DoctorsDiscoveryPage() {
                         </div>
                       </div>
 
-                      <div className="flex shrink-0 flex-row items-center justify-between gap-4 border-t border-slate-100 pt-4 sm:flex-col sm:items-end sm:border-t-0 sm:pt-0">
+                      <div className="flex shrink-0 flex-row items-center justify-between gap-4 border-t border-slate-100 pt-4 dark:border-slate-700 sm:flex-col sm:items-end sm:border-t-0 sm:pt-0">
                         <div className="sm:text-right">
                           <span className="block text-[11px] font-medium uppercase tracking-wide text-slate-400">
                             Consultation Fee
                           </span>
-                          <span className="text-lg font-extrabold text-navy-900">
+                          <span className="text-lg font-extrabold text-navy-900 dark:text-white">
                             PKR {doctor.consultationFeePkr.toLocaleString()}
                           </span>
                         </div>

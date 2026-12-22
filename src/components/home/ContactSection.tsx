@@ -29,9 +29,9 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contact" className="bg-white py-16 lg:py-20">
+    <section id="contact" className="bg-white py-16 dark:bg-navy-900 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 rounded-3xl border border-slate-100 bg-slate-50/70 p-6 shadow-soft sm:p-10 lg:grid-cols-12">
+        <div className="grid gap-10 rounded-3xl border border-slate-100 bg-slate-50/70 p-6 shadow-soft dark:border-slate-800 dark:bg-navy-800/70 sm:p-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <span className="text-xs font-bold uppercase tracking-wider text-accent-600">
               Contact Us
@@ -39,19 +39,19 @@ export function ContactSection() {
             <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-navy-900">
               Need Help Booking an Appointment?
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600">
+            <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
               Our patient support team is available to assist with specialist discovery, clinic
               schedules, or doctor onboarding across Pakistan.
             </p>
 
-            <div className="mt-8 space-y-4 text-sm text-slate-700">
+            <div className="mt-8 space-y-4 text-sm text-slate-700 dark:text-slate-200">
               <div className="flex items-start gap-3">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-600">
                   <Phone className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="font-semibold text-navy-900">Patient Helpline</p>
-                  <p className="text-slate-600">+92 300 1234567 (Mon – Sat, 9 AM – 9 PM PKT)</p>
+                  <p className="font-semibold text-navy-900 dark:text-white">Patient Helpline</p>
+                  <p className="text-slate-600 dark:text-slate-300">+92 300 1234567 (Mon – Sat, 9 AM – 9 PM PKT)</p>
                 </div>
               </div>
 
@@ -60,8 +60,8 @@ export function ContactSection() {
                   <Mail className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="font-semibold text-navy-900">Email Support</p>
-                  <p className="text-slate-600">care@medlivo.pk</p>
+                  <p className="font-semibold text-navy-900 dark:text-white">Email Support</p>
+                  <p className="text-slate-600 dark:text-slate-300">care@medlivo.pk</p>
                 </div>
               </div>
 
@@ -70,14 +70,14 @@ export function ContactSection() {
                   <MapPin className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="font-semibold text-navy-900">Regional Hubs</p>
-                  <p className="text-slate-600">Lahore • Karachi • Islamabad</p>
+                  <p className="font-semibold text-navy-900 dark:text-white">Regional Hubs</p>
+                  <p className="text-slate-600 dark:text-slate-300">Lahore • Karachi • Islamabad</p>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm sm:p-8 lg:col-span-7">
+          <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-navy-800 sm:p-8 lg:col-span-7">
             {submitted ? (
               <div className="flex flex-col items-center justify-center py-10 text-center">
                 <div className="flex h-14 w-14 items-center justify-center rounded-full bg-accent-50 text-accent-600">

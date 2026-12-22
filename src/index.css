@@ -11,6 +11,7 @@
   }
 
   html.dark {
+    color-scheme: dark;
     color: #f1f5f9;
     background-color: #091124;
   }
@@ -33,8 +34,13 @@
   html.dark input,
   html.dark select,
   html.dark textarea {
-    background-color: #0f172a;
+    background-color: #0f172a !important;
     border-color: #334155;
+    color: #f8fafc !important;
+  }
+
+  html.dark select option {
+    background-color: #0f172a;
     color: #f8fafc;
   }
 }

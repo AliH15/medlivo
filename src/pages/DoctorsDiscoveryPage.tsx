@@ -169,7 +169,7 @@ export function DoctorsDiscoveryPage() {
                   id="filter-specialty"
                   value={specialty}
                   onChange={(e) => setSpecialty(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-sm text-navy-900 focus:border-primary-500 focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-sm text-navy-900 focus:border-primary-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-navy-900 dark:text-white dark:focus:bg-navy-900"
                 >
                   <option value="">All Specialties</option>
                   {MEDICAL_SPECIALTIES.map((item) => (
@@ -191,7 +191,7 @@ export function DoctorsDiscoveryPage() {
                   id="filter-city"
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-sm text-navy-900 focus:border-primary-500 focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-sm text-navy-900 focus:border-primary-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-navy-900 dark:text-white dark:focus:bg-navy-900"
                 >
                   {PAKISTAN_CITIES.map((c) => (
                     <option key={c} value={c}>
@@ -236,7 +236,7 @@ export function DoctorsDiscoveryPage() {
                   id="filter-date"
                   value={availableDate}
                   onChange={(e) => setAvailableDate(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-sm text-navy-900 focus:border-primary-500 focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-sm text-navy-900 focus:border-primary-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-navy-900 dark:text-white dark:focus:bg-navy-900"
                 >
                   <option value="">Any Available Date</option>
                   {UPCOMING_DATES.map((dateIso) => (

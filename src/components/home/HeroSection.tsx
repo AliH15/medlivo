@@ -63,7 +63,7 @@ export function HeroSection() {
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Doctor name or symptom..."
                     aria-label="Search doctor name or symptom"
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50/70 py-3 pl-10 pr-3 text-sm text-navy-900 placeholder:text-slate-400 focus:border-primary-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-100"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50/70 py-3 pl-10 pr-3 text-sm text-navy-900 placeholder:text-slate-400 focus:border-primary-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-100 dark:border-slate-700 dark:bg-navy-900 dark:text-white dark:focus:bg-navy-900"
                   />
                 </div>
 
@@ -73,7 +73,7 @@ export function HeroSection() {
                     value={specialty}
                     onChange={(e) => setSpecialty(e.target.value)}
                     aria-label="Select medical specialty"
-                    className="w-full appearance-none rounded-xl border border-slate-200 bg-slate-50/70 py-3 pl-10 pr-8 text-sm text-navy-900 focus:border-primary-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-100"
+                    className="w-full appearance-none rounded-xl border border-slate-200 bg-slate-50/70 py-3 pl-10 pr-8 text-sm text-navy-900 focus:border-primary-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-100 dark:border-slate-700 dark:bg-navy-900 dark:text-white dark:focus:bg-navy-900"
                   >
                     <option value="">All Specialties</option>
                     {MEDICAL_SPECIALTIES.map((item) => (
@@ -90,7 +90,7 @@ export function HeroSection() {
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
                     aria-label="Select city"
-                    className="w-full appearance-none rounded-xl border border-slate-200 bg-slate-50/70 py-3 pl-10 pr-6 text-sm text-navy-900 focus:border-primary-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-100"
+                    className="w-full appearance-none rounded-xl border border-slate-200 bg-slate-50/70 py-3 pl-10 pr-6 text-sm text-navy-900 focus:border-primary-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-100 dark:border-slate-700 dark:bg-navy-900 dark:text-white dark:focus:bg-navy-900"
                   >
                     {PAKISTAN_CITIES.map((cityName) => (
                       <option key={cityName} value={cityName}>

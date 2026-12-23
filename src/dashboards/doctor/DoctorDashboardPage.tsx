@@ -57,6 +57,7 @@ export function DoctorDashboardPage() {
     '11:00 AM',
     '05:00 PM',
   ]);
+  const [customSlot, setCustomSlot] = useState('');
   const [savingSlots, setSavingSlots] = useState(false);
 
   // Profile state
@@ -400,7 +401,7 @@ export function DoctorDashboardPage() {
                       Select Time Slots
                     </span>
                     <div className="grid grid-cols-2 gap-2">
-                      {DEFAULT_TIME_SLOTS.map((slot) => {
+                      {Array.from(new Set([...DEFAULT_TIME_SLOTS, ...selectedSlots])).map((slot) => {
                         const active = selectedSlots.includes(slot);
                         return (
                           <button
@@ -417,6 +418,31 @@ export function DoctorDashboardPage() {
                           </button>
                         );
                       })}
+                    </div>
+
+                    <div className="mt-3 flex gap-2">
+                      <input
+                        type="text"
+                        value={customSlot}
+                        onChange={(e) => setCustomSlot(e.target.value)}
+                        placeholder="Custom slot (e.g. 07:30 PM)"
+                        aria-label="Custom time slot"
+                        className="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-xs"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const trimmed = customSlot.trim();
+                          if (!trimmed) return;
+                          if (!selectedSlots.includes(trimmed)) {
+                            setSelectedSlots((prev) => [...prev, trimmed]);
+                          }
+                          setCustomSlot('');
+                        }}
+                        className="btn-secondary px-3 py-2 text-xs"
+                      >
+                        Add
+                      </button>
                     </div>
                   </div>
 

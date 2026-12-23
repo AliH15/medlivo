@@ -2,7 +2,11 @@ import { lazy, Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
 import { AuthProvider } from './context/AuthContext';
-import { ProtectedRoute } from './components/ProtectedRoute';
+import {
+  getDashboardPathForRole,
+  ProtectedRoute,
+} from './components/ProtectedRoute';
+import { useAuth } from './hooks/useAuth';
 import { HomePage } from './pages/HomePage';
 
 const DoctorsDiscoveryPage = lazy(() =>
@@ -66,13 +70,18 @@ const AdminDashboardPage = lazy(() =>
 
 function RouteLoader() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-white">
-      <div className="flex items-center gap-2 text-sm font-semibold text-primary-600">
+    <div className="flex min-h-screen items-center justify-center bg-white dark:bg-navy-900">
+      <div className="flex items-center gap-2 text-sm font-semibold text-primary-600 dark:text-primary-400">
         <Loader2 className="h-5 w-5 animate-spin" />
         Loading Medlivo...
       </div>
     </div>
   );
+}
+
+function RoleDashboardRedirect() {
+  const { profile } = useAuth();
+  return <Navigate to={getDashboardPathForRole(profile?.role)} replace />;
 }
 
 export function App() {
@@ -93,9 +102,17 @@ export function App() {
             <Route path="/forgot-password" element={<ForgotPasswordPage />} />
             <Route path="/reset-password" element={<ResetPasswordPage />} />
             <Route
+              path="/dashboard"
+              element={
+                <ProtectedRoute>
+                  <RoleDashboardRedirect />
+                </ProtectedRoute>
+              }
+            />
+            <Route
               path="/dashboard/patient"
               element={
-                <ProtectedRoute allowedRoles={['patient', 'doctor', 'admin']}>
+                <ProtectedRoute allowedRoles={['patient', 'admin']}>
                   <PatientDashboardPage />
                 </ProtectedRoute>
               }

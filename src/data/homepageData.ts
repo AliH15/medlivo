@@ -1,5 +1,3 @@
-import { DOCTORS } from './doctorsData';
-
 export interface SpecialtyItem {
   id: string;
   name: string;
@@ -83,8 +81,6 @@ export const MEDICAL_SPECIALTIES: SpecialtyItem[] = [
     iconName: 'Activity',
   },
 ];
-
-export const FEATURED_DOCTORS = DOCTORS.slice(0, 4);
 
 export const PATIENT_TESTIMONIALS: TestimonialItem[] = [
   {

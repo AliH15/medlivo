@@ -16,7 +16,6 @@ import {
 } from 'lucide-react';
 import { MainLayout } from '../layouts/MainLayout';
 import { DoctorAvatar } from '../components/DoctorAvatar';
-import { DOCTORS } from '../data/doctorsData';
 import { fetchDoctorById, submitDoctorReview } from '../services/doctorsService';
 import { useAuth } from '../hooks/useAuth';
 import type { Doctor } from '../types';
@@ -27,34 +26,56 @@ export function DoctorProfilePage() {
   const navigate = useNavigate();
   const { user, profile, session } = useAuth();
 
-  const [doctor, setDoctor] = useState<Doctor | undefined>(() =>
-    DOCTORS.find((item) => item.id === id)
-  );
+  const [doctor, setDoctor] = useState<Doctor | null>(null);
+  const [loadingDoctor, setLoadingDoctor] = useState(true);
   const [reviewRating, setReviewRating] = useState(5);
   const [reviewComment, setReviewComment] = useState('');
   const [submittingReview, setSubmittingReview] = useState(false);
   const [reviewError, setReviewError] = useState('');
   const [reviewSuccess, setReviewSuccess] = useState(false);
 
+  const [selectedDate, setSelectedDate] = useState('');
+  const [selectedTime, setSelectedTime] = useState('');
+
   useEffect(() => {
-    if (!id) return;
-    fetchDoctorById(id).then((loaded) => {
-      if (loaded) {
+    if (!id) {
+      setLoadingDoctor(false);
+      return;
+    }
+    let active = true;
+    setLoadingDoctor(true);
+    fetchDoctorById(id)
+      .then((loaded) => {
+        if (!active) return;
         setDoctor(loaded);
-        if (loaded.availability.length > 0) {
+        if (loaded && loaded.availability.length > 0) {
           setSelectedDate((prev) => prev || loaded.availability[0].date);
           setSelectedTime((prev) => prev || loaded.availability[0].slots[0] || '');
         }
-      }
-    });
+      })
+      .catch(() => {
+        if (active) setDoctor(null);
+      })
+      .finally(() => {
+        if (active) setLoadingDoctor(false);
+      });
+    return () => {
+      active = false;
+    };
   }, [id]);
 
-  const [selectedDate, setSelectedDate] = useState(
-    doctor?.availability[0]?.date ?? ''
-  );
-  const [selectedTime, setSelectedTime] = useState(
-    doctor?.availability[0]?.slots[0] ?? ''
-  );
+  if (loadingDoctor) {
+    return (
+      <MainLayout>
+        <section className="flex min-h-[50vh] items-center justify-center px-4">
+          <div className="flex items-center gap-2 text-sm font-semibold text-primary-600 dark:text-primary-400">
+            <Loader2 className="h-5 w-5 animate-spin" />
+            Loading doctor profile...
+          </div>
+        </section>
+      </MainLayout>
+    );
+  }
 
   if (!doctor) {
     return (

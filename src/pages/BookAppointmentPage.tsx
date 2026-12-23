@@ -13,7 +13,6 @@ import {
 } from 'lucide-react';
 import { MainLayout } from '../layouts/MainLayout';
 import { DoctorAvatar } from '../components/DoctorAvatar';
-import { DOCTORS } from '../data/doctorsData';
 import { fetchDoctorById, fetchDoctors } from '../services/doctorsService';
 import type { Doctor } from '../types';
 import { formatDisplayDate } from '../utils/dateFormat';
@@ -30,35 +29,62 @@ export function BookAppointmentPage() {
   const [searchParams] = useSearchParams();
   const { session, profile, user } = useAuth();
 
-  const [doctorsList, setDoctorsList] = useState<Doctor[]>(DOCTORS);
-  const initialDoctor =
-    doctorsList.find((doc) => doc.id === id) ?? doctorsList[0];
-  const [selectedDoctorId, setSelectedDoctorId] = useState(
-    id || initialDoctor.id
+  const [doctorsList, setDoctorsList] = useState<Doctor[]>([]);
+  const [loadingDoctors, setLoadingDoctors] = useState(true);
+  const [selectedDoctorId, setSelectedDoctorId] = useState(id ?? '');
+
+  const [selectedDate, setSelectedDate] = useState(
+    searchParams.get('date') ?? ''
+  );
+  const [selectedTime, setSelectedTime] = useState(
+    searchParams.get('time') ?? ''
   );
 
   useEffect(() => {
     let active = true;
-    fetchDoctors().then((loadedList) => {
-      if (!active || loadedList.length === 0) return;
-      setDoctorsList(loadedList);
-    });
-    if (id) {
-      fetchDoctorById(id).then((loadedDoc) => {
-        if (!active || !loadedDoc) return;
-        setDoctorsList((prev) =>
-          prev.some((d) => d.id === loadedDoc.id)
-            ? prev.map((d) => (d.id === loadedDoc.id ? loadedDoc : d))
-            : [loadedDoc, ...prev]
-        );
-        setSelectedDoctorId(loadedDoc.id);
-        if (!searchParams.get('date') && loadedDoc.availability[0]?.date) {
-          setSelectedDate(loadedDoc.availability[0].date);
+    setLoadingDoctors(true);
+    fetchDoctors()
+      .then((loadedList) => {
+        if (!active) return;
+        setDoctorsList(loadedList);
+        if (!id && loadedList[0]) {
+          setSelectedDoctorId((prev) => prev || loadedList[0].id);
+          if (!searchParams.get('date') && loadedList[0].availability[0]?.date) {
+            setSelectedDate((prev) => prev || loadedList[0].availability[0].date);
+          }
+          if (!searchParams.get('time') && loadedList[0].availability[0]?.slots[0]) {
+            setSelectedTime((prev) => prev || loadedList[0].availability[0].slots[0]);
+          }
         }
-        if (!searchParams.get('time') && loadedDoc.availability[0]?.slots[0]) {
-          setSelectedTime(loadedDoc.availability[0].slots[0]);
-        }
+      })
+      .catch(() => {
+        if (active) setDoctorsList([]);
+      })
+      .finally(() => {
+        if (active && !id) setLoadingDoctors(false);
       });
+
+    if (id) {
+      fetchDoctorById(id)
+        .then((loadedDoc) => {
+          if (!active || !loadedDoc) return;
+          setDoctorsList((prev) =>
+            prev.some((d) => d.id === loadedDoc.id)
+              ? prev.map((d) => (d.id === loadedDoc.id ? loadedDoc : d))
+              : [loadedDoc, ...prev]
+          );
+          setSelectedDoctorId(loadedDoc.id);
+          if (!searchParams.get('date') && loadedDoc.availability[0]?.date) {
+            setSelectedDate(loadedDoc.availability[0].date);
+          }
+          if (!searchParams.get('time') && loadedDoc.availability[0]?.slots[0]) {
+            setSelectedTime(loadedDoc.availability[0].slots[0]);
+          }
+        })
+        .catch(() => {})
+        .finally(() => {
+          if (active) setLoadingDoctors(false);
+        });
     }
     return () => {
       active = false;
@@ -66,18 +92,7 @@ export function BookAppointmentPage() {
   }, [id, searchParams]);
 
   const doctor =
-    doctorsList.find((doc) => doc.id === selectedDoctorId) ?? initialDoctor;
-
-  const initialDate =
-    searchParams.get('date') &&
-    doctor.availability.some((d) => d.date === searchParams.get('date'))
-      ? (searchParams.get('date') as string)
-      : doctor.availability[0]?.date ?? '';
-
-  const [selectedDate, setSelectedDate] = useState(initialDate);
-  const [selectedTime, setSelectedTime] = useState(
-    searchParams.get('time') ?? doctor.availability[0]?.slots[0] ?? ''
-  );
+    doctorsList.find((doc) => doc.id === selectedDoctorId) ?? doctorsList[0];
 
   const [bookedSlots, setBookedSlots] = useState<string[]>([]);
   const [loadingSlots, setLoadingSlots] = useState(false);
@@ -101,12 +116,12 @@ export function BookAppointmentPage() {
     useState<BookedAppointmentRecord | null>(null);
 
   const activeDay =
-    doctor.availability.find((d) => d.date === selectedDate) ??
-    doctor.availability[0];
+    doctor?.availability.find((d) => d.date === selectedDate) ??
+    doctor?.availability[0];
 
   useEffect(() => {
     let cancelled = false;
-    if (!doctor.id || !selectedDate) return;
+    if (!doctor?.id || !selectedDate) return;
 
     setLoadingSlots(true);
     fetchBookedSlots(doctor.id, selectedDate)
@@ -143,7 +158,7 @@ export function BookAppointmentPage() {
 
   function handleDateChange(newDate: string) {
     setSelectedDate(newDate);
-    const matching = doctor.availability.find((d) => d.date === newDate);
+    const matching = doctor?.availability.find((d) => d.date === newDate);
     setSelectedTime(matching?.slots[0] ?? '');
     setErrorMessage('');
   }
@@ -281,6 +296,37 @@ export function BookAppointmentPage() {
               </Link>
             </div>
           </div>
+        </section>
+      </MainLayout>
+    );
+  }
+
+  if (loadingDoctors) {
+    return (
+      <MainLayout>
+        <section className="flex min-h-[50vh] items-center justify-center px-4">
+          <div className="flex items-center gap-2 text-sm font-semibold text-primary-600 dark:text-primary-400">
+            <Loader2 className="h-5 w-5 animate-spin" />
+            Loading booking schedule...
+          </div>
+        </section>
+      </MainLayout>
+    );
+  }
+
+  if (!doctor) {
+    return (
+      <MainLayout>
+        <section className="mx-auto max-w-2xl px-4 py-20 text-center">
+          <h1 className="text-2xl font-extrabold text-navy-900 dark:text-white">
+            No Doctor Selected
+          </h1>
+          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+            Please select a verified doctor from the directory to book an appointment.
+          </p>
+          <Link to="/doctors" className="btn-primary mt-6">
+            Browse Doctors
+          </Link>
         </section>
       </MainLayout>
     );

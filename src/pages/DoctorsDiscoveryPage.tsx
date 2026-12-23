@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import {
   Award,
   Calendar,
+  Loader2,
   MapPin,
   RotateCcw,
   Search,
@@ -11,7 +12,7 @@ import {
 } from 'lucide-react';
 import { MainLayout } from '../layouts/MainLayout';
 import { DoctorAvatar } from '../components/DoctorAvatar';
-import { DOCTORS, UPCOMING_DATES } from '../data/doctorsData';
+import { UPCOMING_DATES } from '../data/doctorsData';
 import { fetchDoctors } from '../services/doctorsService';
 import type { Doctor } from '../types';
 import { MEDICAL_SPECIALTIES, PAKISTAN_CITIES } from '../data/homepageData';
@@ -29,10 +30,24 @@ const FEE_FILTER_OPTIONS: { value: FeeFilter; label: string }[] = [
 
 export function DoctorsDiscoveryPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [doctorsList, setDoctorsList] = useState<Doctor[]>(DOCTORS);
+  const [doctorsList, setDoctorsList] = useState<Doctor[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetchDoctors().then(setDoctorsList);
+    let active = true;
+    fetchDoctors()
+      .then((list) => {
+        if (active) setDoctorsList(list);
+      })
+      .catch(() => {
+        if (active) setDoctorsList([]);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const [query, setQuery] = useState(searchParams.get('q') ?? '');
@@ -258,7 +273,12 @@ export function DoctorsDiscoveryPage() {
               </p>
             </div>
 
-            {filteredDoctors.length === 0 ? (
+            {loading ? (
+              <div className="card-surface flex items-center justify-center py-14 text-sm text-slate-500 dark:text-slate-300">
+                <Loader2 className="mr-2 h-5 w-5 animate-spin text-primary-600 dark:text-primary-400" />
+                Loading verified doctors...
+              </div>
+            ) : filteredDoctors.length === 0 ? (
               <div className="card-surface py-14 text-center">
                 <p className="text-lg font-bold text-navy-900 dark:text-white">No matching doctors found</p>
                 <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">

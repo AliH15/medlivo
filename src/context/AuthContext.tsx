@@ -50,6 +50,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     if (!error && data) {
       setProfile(data as UserProfile);
+      return;
+    }
+
+    // Fallback if avatar_url column hasn't been migrated yet
+    const { data: baseData, error: baseError } = await supabase
+      .from('users')
+      .select('id, full_name, email, phone, city, role')
+      .eq('id', authUser.id)
+      .maybeSingle();
+
+    if (!baseError && baseData) {
+      setProfile(baseData as UserProfile);
     } else {
       setProfile({
         id: authUser.id,

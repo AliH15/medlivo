@@ -34,6 +34,7 @@ export async function updateDoctorProfile(
     clinicAddress?: string;
     city?: string;
     about?: string;
+    imageUrl?: string;
   },
   accessToken: string
 ): Promise<AdminDoctorRow> {

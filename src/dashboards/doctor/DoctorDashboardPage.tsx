@@ -9,10 +9,13 @@ import {
   Mail,
   Phone,
   Plus,
+  Settings,
   Trash2,
   X,
 } from 'lucide-react';
 import { MainLayout } from '../../layouts/MainLayout';
+import { DoctorAvatar } from '../../components/DoctorAvatar';
+import { AvatarSettingsField } from '../../components/AvatarSettingsField';
 import { useAuth } from '../../hooks/useAuth';
 import {
   deleteDoctorAvailability,
@@ -40,7 +43,7 @@ const DEFAULT_TIME_SLOTS = [
 ];
 
 export function DoctorDashboardPage() {
-  const { session } = useAuth();
+  const { user, session } = useAuth();
   const [activeTab, setActiveTab] = useState<DoctorTab>('appointments');
   const [data, setData] = useState<DoctorDashboardData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -65,6 +68,7 @@ export function DoctorDashboardPage() {
   const [clinicAddress, setClinicAddress] = useState('');
   const [city, setCity] = useState('Lahore');
   const [about, setAbout] = useState('');
+  const [imageUrl, setImageUrl] = useState('');
   const [savingProfile, setSavingProfile] = useState(false);
   const [profileSaved, setProfileSaved] = useState(false);
 
@@ -83,6 +87,7 @@ export function DoctorDashboardPage() {
       setClinicAddress(res.doctor.clinic_address);
       setCity(res.doctor.city);
       setAbout(res.doctor.about ?? '');
+      setImageUrl(res.doctor.image_url ?? '');
     } catch (err) {
       setErrorMessage(
         err instanceof Error ? err.message : 'Unable to load doctor dashboard.'
@@ -178,6 +183,7 @@ export function DoctorDashboardPage() {
           clinicAddress,
           city,
           about,
+          imageUrl,
         },
         session.access_token
       );
@@ -195,16 +201,33 @@ export function DoctorDashboardPage() {
   return (
     <MainLayout>
       <section className="border-b border-slate-100 bg-gradient-to-b from-primary-50/60 to-white py-8 dark:border-slate-800 dark:from-navy-800 dark:to-navy-900">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <span className="text-xs font-bold uppercase tracking-wider text-accent-600 dark:text-accent-400">
-            Doctor Dashboard
-          </span>
-          <h1 className="mt-1 text-2xl font-extrabold text-navy-900 dark:text-white sm:text-3xl">
-            {data?.doctor.full_name || 'Specialist Portal'}
-          </h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-            Manage patient appointment requests, clinic availability, and your profile.
-          </p>
+        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+          <div className="flex items-center gap-4">
+            <DoctorAvatar
+              name={data?.doctor.full_name || 'Doctor'}
+              imageUrl={data?.doctor.image_url}
+              className="h-16 w-16 rounded-2xl"
+            />
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-accent-600 dark:text-accent-400">
+                Doctor Dashboard
+              </span>
+              <h1 className="mt-0.5 text-2xl font-extrabold text-navy-900 dark:text-white sm:text-3xl">
+                {data?.doctor.full_name || 'Specialist Portal'}
+              </h1>
+              <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                Manage patient appointment requests, clinic availability, and your profile photo.
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setActiveTab('profile')}
+            className="btn-secondary self-start sm:self-center"
+          >
+            <Settings className="h-4 w-4" />
+            Profile & Photo Settings
+          </button>
         </div>
       </section>
 
@@ -217,7 +240,7 @@ export function DoctorDashboardPage() {
                 label: `Appointments (${data?.appointments.length ?? 0})`,
               },
               { id: 'availability', label: 'Available Days & Slots' },
-              { id: 'profile', label: 'Profile Management' },
+              { id: 'profile', label: 'Settings & Photo' },
             ] as const
           ).map((tab) => (
             <button
@@ -458,8 +481,20 @@ export function DoctorDashboardPage() {
                 className="card-surface max-w-2xl space-y-4"
               >
                 <h2 className="text-lg font-bold text-navy-900 dark:text-white">
-                  Doctor Profile Management
+                  Doctor Profile & Photo Settings
                 </h2>
+
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    Profile Picture
+                  </label>
+                  <AvatarSettingsField
+                    userId={user?.id}
+                    displayName={fullName || 'Doctor'}
+                    value={imageUrl}
+                    onChange={setImageUrl}
+                  />
+                </div>
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>

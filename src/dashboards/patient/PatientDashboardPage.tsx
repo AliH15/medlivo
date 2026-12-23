@@ -9,10 +9,12 @@ import {
   Loader2,
   LogOut,
   MapPin,
-  User,
+  Settings,
   XCircle,
 } from 'lucide-react';
 import { MainLayout } from '../../layouts/MainLayout';
+import { DoctorAvatar } from '../../components/DoctorAvatar';
+import { AvatarSettingsField } from '../../components/AvatarSettingsField';
 import { useAuth } from '../../hooks/useAuth';
 import { supabase } from '../../lib/supabase';
 import {
@@ -40,6 +42,7 @@ export function PatientDashboardPage() {
   const [fullName, setFullName] = useState(profile?.full_name ?? '');
   const [phone, setPhone] = useState(profile?.phone ?? '');
   const [city, setCity] = useState(profile?.city ?? 'Lahore');
+  const [avatarUrl, setAvatarUrl] = useState(profile?.avatar_url ?? '');
   const [savingProfile, setSavingProfile] = useState(false);
   const [profileSaved, setProfileSaved] = useState(false);
 
@@ -47,6 +50,7 @@ export function PatientDashboardPage() {
     setFullName(profile?.full_name ?? '');
     setPhone(profile?.phone ?? '');
     setCity(profile?.city ?? 'Lahore');
+    setAvatarUrl(profile?.avatar_url ?? '');
   }, [profile]);
 
   const loadAppointments = useCallback(async () => {
@@ -127,6 +131,7 @@ export function PatientDashboardPage() {
           full_name: fullName.trim(),
           phone: phone.trim(),
           city,
+          avatar_url: avatarUrl.trim() || null,
           updated_at: new Date().toISOString(),
         })
         .eq('id', user.id);
@@ -159,19 +164,34 @@ export function PatientDashboardPage() {
     <MainLayout>
       <section className="border-b border-slate-100 bg-gradient-to-b from-primary-50/60 to-white py-8 dark:border-slate-800 dark:from-navy-800 dark:to-navy-900">
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-accent-600 dark:text-accent-400">
-              Patient Dashboard
-            </span>
-            <h1 className="mt-1 text-2xl font-extrabold text-navy-900 dark:text-white sm:text-3xl">
-              Welcome, {profile?.full_name || user?.email}
-            </h1>
-            <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-              Manage your upcoming visits, appointment history, and profile details.
-            </p>
+          <div className="flex items-center gap-4">
+            <DoctorAvatar
+              name={profile?.full_name || user?.email || 'Patient'}
+              imageUrl={profile?.avatar_url}
+              className="h-16 w-16 rounded-2xl"
+            />
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-accent-600 dark:text-accent-400">
+                Patient Dashboard
+              </span>
+              <h1 className="mt-0.5 text-2xl font-extrabold text-navy-900 dark:text-white sm:text-3xl">
+                Welcome, {profile?.full_name || user?.email}
+              </h1>
+              <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                Manage your upcoming visits, appointment history, and profile photo.
+              </p>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setActiveTab('profile')}
+              className="btn-secondary"
+            >
+              <Settings className="h-4 w-4" />
+              Settings
+            </button>
             <Link to="/doctors" className="btn-primary">
               <CalendarPlus className="h-4 w-4" />
               Book New Appointment
@@ -218,8 +238,8 @@ export function PatientDashboardPage() {
                 : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-navy-800'
             }`}
           >
-            <User className="h-4 w-4" />
-            Edit Profile
+            <Settings className="h-4 w-4" />
+            Settings & Photo
           </button>
         </div>
 
@@ -232,12 +252,25 @@ export function PatientDashboardPage() {
 
         {activeTab === 'profile' ? (
           <div className="card-surface max-w-xl p-6 sm:p-8">
-            <h2 className="text-lg font-bold text-navy-900 dark:text-white">Patient Profile</h2>
+            <h2 className="text-lg font-bold text-navy-900 dark:text-white">
+              Account & Photo Settings
+            </h2>
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              Update your contact details for faster clinic check-ins.
+              Upload your profile photo and update your contact details.
             </p>
 
             <form onSubmit={handleProfileSave} className="mt-5 space-y-4">
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                  Profile Photo
+                </label>
+                <AvatarSettingsField
+                  userId={user?.id}
+                  displayName={fullName || user?.email || 'Patient'}
+                  value={avatarUrl}
+                  onChange={setAvatarUrl}
+                />
+              </div>
               <div>
                 <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                   Email Address

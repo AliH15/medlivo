@@ -241,7 +241,6 @@ export function DoctorDashboardPage() {
                 label: `Appointments (${data?.appointments.length ?? 0})`,
               },
               { id: 'availability', label: 'Available Days & Slots' },
-              { id: 'profile', label: 'Settings & Photo' },
             ] as const
           ).map((tab) => (
             <button

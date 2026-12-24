@@ -138,7 +138,7 @@ export function BookAppointmentPage() {
     return () => {
       cancelled = true;
     };
-  }, [doctor.id, selectedDate]);
+  }, [doctor?.id, selectedDate]);
 
   function handleDoctorChange(newDoctorId: string) {
     setSelectedDoctorId(newDoctorId);

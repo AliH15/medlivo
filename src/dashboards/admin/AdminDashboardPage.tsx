@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import {
   AlertCircle,
+  Banknote,
   BarChart3,
   CalendarCheck2,
   Check,
@@ -8,6 +9,8 @@ import {
   Loader2,
   Pencil,
   Plus,
+  Search,
+  ShieldCheck,
   Stethoscope,
   Trash2,
   Users,
@@ -15,9 +18,11 @@ import {
 } from 'lucide-react';
 import { MainLayout } from '../../layouts/MainLayout';
 import { useAuth } from '../../hooks/useAuth';
+import { useRealtimeSubscription } from '../../hooks/useRealtimeSubscription';
 import {
   createAdminDoctor,
   deleteAdminDoctor,
+  deleteAdminPatient,
   fetchAdminOverview,
   updateAdminAppointmentStatus,
   updateAdminDoctor,
@@ -58,6 +63,7 @@ export function AdminDashboardPage() {
     useState<DoctorUpsertPayload>(EMPTY_DOCTOR_FORM);
   const [savingDoctor, setSavingDoctor] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState('');
 
   const loadOverview = useCallback(async () => {
     if (!session?.access_token) return;
@@ -78,6 +84,20 @@ export function AdminDashboardPage() {
   useEffect(() => {
     loadOverview();
   }, [loadOverview]);
+
+  useRealtimeSubscription({
+    channelName: 'admin-live-appointments',
+    table: 'appointments',
+    enabled: Boolean(session?.access_token),
+    onEvent: loadOverview,
+  });
+
+  useRealtimeSubscription({
+    channelName: 'admin-live-doctors',
+    table: 'doctors',
+    enabled: Boolean(session?.access_token),
+    onEvent: loadOverview,
+  });
 
   function openAddDoctor() {
     setEditingDoctorId(null);
@@ -167,6 +187,45 @@ export function AdminDashboardPage() {
     }
   }
 
+  async function handleDeletePatient(patientId: string) {
+    if (!session?.access_token) return;
+    setBusyId(patientId);
+    setErrorMessage('');
+    try {
+      await deleteAdminPatient(patientId, session.access_token);
+      await loadOverview();
+    } catch (err) {
+      setErrorMessage(
+        err instanceof Error ? err.message : 'Failed to remove patient.'
+      );
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const filteredDoctors = (overview?.doctors ?? []).filter(
+    (d) =>
+      !normalizedQuery ||
+      d.full_name.toLowerCase().includes(normalizedQuery) ||
+      d.specialty.toLowerCase().includes(normalizedQuery) ||
+      d.city.toLowerCase().includes(normalizedQuery)
+  );
+  const filteredAppointments = (overview?.appointments ?? []).filter(
+    (a) =>
+      !normalizedQuery ||
+      a.appointment_code.toLowerCase().includes(normalizedQuery) ||
+      a.patient_name.toLowerCase().includes(normalizedQuery) ||
+      a.doctor_name.toLowerCase().includes(normalizedQuery)
+  );
+  const filteredPatients = (overview?.patients ?? []).filter(
+    (p) =>
+      !normalizedQuery ||
+      p.full_name.toLowerCase().includes(normalizedQuery) ||
+      p.email.toLowerCase().includes(normalizedQuery) ||
+      p.city.toLowerCase().includes(normalizedQuery)
+  );
+
   const analytics = overview?.analytics;
 
   return (
@@ -174,8 +233,9 @@ export function AdminDashboardPage() {
       <section className="border-b border-slate-100 bg-gradient-to-b from-primary-50/60 to-white py-8 dark:border-slate-800 dark:from-navy-800 dark:to-navy-900">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-accent-600 dark:text-accent-400">
-              Admin Control Center
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-accent-600 dark:text-accent-400">
+              <ShieldCheck className="h-3.5 w-3.5" />
+              Admin Control Center (RBAC Protected)
             </span>
             <h1 className="mt-1 text-2xl font-extrabold text-navy-900 dark:text-white sm:text-3xl">
               Medlivo Platform Administration
@@ -237,15 +297,16 @@ export function AdminDashboardPage() {
           </div>
 
           <div className="card-surface flex items-center gap-4 p-5">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 text-amber-600">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 dark:bg-amber-900/40 dark:text-amber-300">
               <Clock className="h-6 w-6" />
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase text-slate-500">
-                Pending Appointments
+              <p className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">
+                Pending ({analytics?.pendingAppointments ?? 0}) / Revenue
               </p>
-              <p className="text-2xl font-extrabold text-navy-900">
-                {analytics?.pendingAppointments ?? 0}
+              <p className="inline-flex items-center gap-1 text-xl font-extrabold text-navy-900 dark:text-white">
+                <Banknote className="h-5 w-5 text-accent-500" />
+                PKR {(analytics?.totalRevenuePkr ?? 0).toLocaleString()}
               </p>
             </div>
           </div>
@@ -284,6 +345,20 @@ export function AdminDashboardPage() {
             </button>
           ))}
         </div>
+
+        {/* Search Bar for Doctors, Appointments, Patients */}
+        {activeTab !== 'analytics' && (
+          <div className="relative mb-5 max-w-md">
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={`Search ${activeTab}...`}
+              className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm text-navy-900 focus:border-primary-500 focus:outline-none dark:border-slate-700 dark:bg-navy-800 dark:text-white"
+            />
+          </div>
+        )}
 
         {errorMessage && (
           <div className="mb-6 flex items-start gap-2 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-700">
@@ -383,19 +458,19 @@ export function AdminDashboardPage() {
 
             {activeTab === 'doctors' && (
               <div className="space-y-4">
-                {overview?.doctors.length === 0 ? (
+                {filteredDoctors.length === 0 ? (
                   <div className="card-surface py-12 text-center">
-                    <p className="font-bold text-navy-900">No doctors in database</p>
+                    <p className="font-bold text-navy-900 dark:text-white">No matching doctors found</p>
                     <button
                       type="button"
                       onClick={openAddDoctor}
                       className="btn-primary mt-4"
                     >
-                      Add First Doctor
+                      Add Doctor
                     </button>
                   </div>
                 ) : (
-                  overview?.doctors.map((doc) => (
+                  filteredDoctors.map((doc) => (
                     <article
                       key={doc.id}
                       className="card-surface flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center"
@@ -443,7 +518,7 @@ export function AdminDashboardPage() {
 
             {activeTab === 'appointments' && (
               <div className="space-y-4">
-                {overview?.appointments.map((appt) => (
+                {filteredAppointments.map((appt) => (
                   <article
                     key={appt.id}
                     className="card-surface flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center"
@@ -502,28 +577,40 @@ export function AdminDashboardPage() {
             {activeTab === 'patients' && (
               <div className="card-surface overflow-x-auto p-0">
                 <table className="w-full text-left text-sm">
-                  <thead className="border-b border-slate-100 bg-slate-50 text-xs uppercase text-slate-500">
+                  <thead className="border-b border-slate-100 bg-slate-50 text-xs uppercase text-slate-500 dark:border-slate-700 dark:bg-navy-900/70 dark:text-slate-400">
                     <tr>
                       <th className="px-5 py-3.5">Patient</th>
                       <th className="px-5 py-3.5">Email</th>
                       <th className="px-5 py-3.5">Phone</th>
                       <th className="px-5 py-3.5">City</th>
+                      <th className="px-5 py-3.5 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
-                    {overview?.patients.map((patient) => (
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-700">
+                    {filteredPatients.map((patient) => (
                       <tr key={patient.id}>
-                        <td className="px-5 py-3.5 font-semibold text-navy-900">
+                        <td className="px-5 py-3.5 font-semibold text-navy-900 dark:text-white">
                           {patient.full_name || '—'}
                         </td>
-                        <td className="px-5 py-3.5 text-slate-600">
+                        <td className="px-5 py-3.5 text-slate-600 dark:text-slate-300">
                           {patient.email}
                         </td>
-                        <td className="px-5 py-3.5 text-slate-600">
+                        <td className="px-5 py-3.5 text-slate-600 dark:text-slate-300">
                           {patient.phone || '—'}
                         </td>
-                        <td className="px-5 py-3.5 text-slate-600">
+                        <td className="px-5 py-3.5 text-slate-600 dark:text-slate-300">
                           {patient.city}
+                        </td>
+                        <td className="px-5 py-3.5 text-right">
+                          <button
+                            type="button"
+                            disabled={busyId === patient.id}
+                            onClick={() => handleDeletePatient(patient.id)}
+                            className="inline-flex items-center gap-1 rounded-xl border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100 dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-300"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                            Remove
+                          </button>
                         </td>
                       </tr>
                     ))}

@@ -47,6 +47,7 @@ export interface AdminOverviewData {
     confirmedAppointments: number;
     completedAppointments: number;
     cancelledAppointments: number;
+    totalRevenuePkr?: number;
     specialtyBreakdown: { specialty: string; count: number }[];
   };
   doctors: AdminDoctorRow[];
@@ -127,4 +128,15 @@ export async function updateAdminAppointmentStatus(
   });
   if (!res.data) throw new Error('Failed to update appointment.');
   return res.data;
+}
+
+export async function deleteAdminPatient(
+  id: string,
+  accessToken: string
+): Promise<void> {
+  await apiRequest('/admin/patients', {
+    method: 'DELETE',
+    headers: { Authorization: `Bearer ${accessToken}` },
+    body: JSON.stringify({ id }),
+  });
 }

@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import {
   AlertCircle,
   Calendar,
+  CheckCircle2,
   Loader2,
   MapPin,
   Search,
@@ -20,6 +21,7 @@ import { formatDisplayDate } from '../utils/dateFormat';
 export function TrackAppointmentPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const initialCode = searchParams.get('code') ?? '';
+  const paidSuccess = searchParams.get('paid') === 'true';
 
   const [code, setCode] = useState(initialCode);
   const [loading, setLoading] = useState(false);
@@ -121,6 +123,13 @@ export function TrackAppointmentPage() {
             )}
           </button>
         </form>
+
+        {paidSuccess && (
+          <div className="mt-6 flex items-center gap-2 rounded-2xl border border-accent-200 bg-accent-50 p-4 text-sm font-semibold text-accent-700 dark:border-accent-800/60 dark:bg-accent-900/40 dark:text-accent-300">
+            <CheckCircle2 className="h-5 w-5 shrink-0" />
+            <span>Payment successful! Your appointment is being confirmed.</span>
+          </div>
+        )}
 
         {errorMessage && (
           <div className="mt-6 flex items-start gap-2 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-700 dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-300">

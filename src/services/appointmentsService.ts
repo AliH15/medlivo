@@ -84,6 +84,22 @@ export async function cancelMyAppointment(
   return response.data;
 }
 
+export async function createStripeCheckoutSession(
+  appointmentId: string
+): Promise<{ url: string; sessionId: string }> {
+  const response = await apiRequest<{ url: string; sessionId: string }>(
+    '/payments/create-checkout',
+    {
+      method: 'POST',
+      body: JSON.stringify({ appointmentId }),
+    }
+  );
+  if (!response.data?.url) {
+    throw new Error('Unable to start Stripe checkout.');
+  }
+  return response.data;
+}
+
 export async function trackAppointmentStatus(
   code: string
 ): Promise<BookedAppointmentRecord> {

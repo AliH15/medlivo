@@ -18,6 +18,7 @@ import type { Doctor } from '../types';
 import { formatDisplayDate } from '../utils/dateFormat';
 import {
   bookAppointment,
+  createStripeCheckoutSession,
   fetchBookedSlots,
   type BookedAppointmentRecord,
 } from '../services/appointmentsService';
@@ -106,6 +107,7 @@ export function BookAppointmentPage() {
   }, [profile, user, patientName, patientPhone, patientEmail]);
 
   const [submitting, setSubmitting] = useState(false);
+  const [payingOnline, setPayingOnline] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [confirmedBooking, setConfirmedBooking] =
     useState<BookedAppointmentRecord | null>(null);
@@ -293,6 +295,29 @@ export function BookAppointmentPage() {
             </div>
 
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+              <button
+                type="button"
+                disabled={payingOnline}
+                onClick={async () => {
+                  setPayingOnline(true);
+                  try {
+                    const { url } = await createStripeCheckoutSession(
+                      confirmedBooking.id
+                    );
+                    window.location.href = url;
+                  } catch (err) {
+                    setErrorMessage(
+                      err instanceof Error
+                        ? err.message
+                        : 'Unable to start online payment.'
+                    );
+                    setPayingOnline(false);
+                  }
+                }}
+                className="btn-accent"
+              >
+                {payingOnline ? 'Redirecting to Stripe...' : 'Pay Online Now (Stripe)'}
+              </button>
               <Link
                 to={`/track?code=${encodeURIComponent(confirmedBooking.appointment_code)}`}
                 className="btn-primary"

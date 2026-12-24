@@ -43,49 +43,43 @@ export function BookAppointmentPage() {
   useEffect(() => {
     let active = true;
     setLoadingDoctors(true);
-    fetchDoctors()
-      .then((loadedList) => {
+
+    Promise.allSettled([
+      fetchDoctors(),
+      id ? fetchDoctorById(id) : Promise.resolve(null),
+    ])
+      .then(([listRes, detailRes]) => {
         if (!active) return;
-        setDoctorsList(loadedList);
-        if (!id && loadedList[0]) {
-          setSelectedDoctorId((prev) => prev || loadedList[0].id);
-          if (!searchParams.get('date') && loadedList[0].availability[0]?.date) {
-            setSelectedDate((prev) => prev || loadedList[0].availability[0].date);
+
+        const loadedList =
+          listRes.status === 'fulfilled' ? listRes.value : [];
+        const loadedDoc =
+          detailRes.status === 'fulfilled' ? detailRes.value : null;
+
+        let merged = [...loadedList];
+        if (loadedDoc) {
+          merged = merged.some((d) => d.id === loadedDoc.id)
+            ? merged.map((d) => (d.id === loadedDoc.id ? loadedDoc : d))
+            : [loadedDoc, ...merged];
+        }
+
+        setDoctorsList(merged);
+
+        const targetDoc = loadedDoc ?? merged[0];
+        if (targetDoc) {
+          setSelectedDoctorId(targetDoc.id);
+          if (!searchParams.get('date') && targetDoc.availability[0]?.date) {
+            setSelectedDate(targetDoc.availability[0].date);
           }
-          if (!searchParams.get('time') && loadedList[0].availability[0]?.slots[0]) {
-            setSelectedTime((prev) => prev || loadedList[0].availability[0].slots[0]);
+          if (!searchParams.get('time') && targetDoc.availability[0]?.slots[0]) {
+            setSelectedTime(targetDoc.availability[0].slots[0]);
           }
         }
       })
-      .catch(() => {
-        if (active) setDoctorsList([]);
-      })
       .finally(() => {
-        if (active && !id) setLoadingDoctors(false);
+        if (active) setLoadingDoctors(false);
       });
 
-    if (id) {
-      fetchDoctorById(id)
-        .then((loadedDoc) => {
-          if (!active || !loadedDoc) return;
-          setDoctorsList((prev) =>
-            prev.some((d) => d.id === loadedDoc.id)
-              ? prev.map((d) => (d.id === loadedDoc.id ? loadedDoc : d))
-              : [loadedDoc, ...prev]
-          );
-          setSelectedDoctorId(loadedDoc.id);
-          if (!searchParams.get('date') && loadedDoc.availability[0]?.date) {
-            setSelectedDate(loadedDoc.availability[0].date);
-          }
-          if (!searchParams.get('time') && loadedDoc.availability[0]?.slots[0]) {
-            setSelectedTime(loadedDoc.availability[0].slots[0]);
-          }
-        })
-        .catch(() => {})
-        .finally(() => {
-          if (active) setLoadingDoctors(false);
-        });
-    }
     return () => {
       active = false;
     };

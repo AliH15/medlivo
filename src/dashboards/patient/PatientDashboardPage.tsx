@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import {
   AlertCircle,
   Calendar,
@@ -7,9 +7,7 @@ import {
   CheckCircle2,
   Clock,
   Loader2,
-  LogOut,
   MapPin,
-  Settings,
   XCircle,
 } from 'lucide-react';
 import { MainLayout } from '../../layouts/MainLayout';
@@ -29,8 +27,7 @@ import { PAKISTAN_CITIES } from '../../data/homepageData';
 type DashboardTab = 'upcoming' | 'history' | 'profile';
 
 export function PatientDashboardPage() {
-  const { user, profile, session, signOut, refreshProfile } = useAuth();
-  const navigate = useNavigate();
+  const { user, profile, session, refreshProfile } = useAuth();
 
   const [activeTab, setActiveTab] = useState<DashboardTab>('upcoming');
   const [appointments, setAppointments] = useState<BookedAppointmentRecord[]>([]);
@@ -152,11 +149,6 @@ export function PatientDashboardPage() {
     }
   }
 
-  async function handleLogout() {
-    await signOut();
-    navigate('/login');
-  }
-
   const displayedList =
     activeTab === 'upcoming' ? upcomingAppointments : historyAppointments;
 
@@ -184,22 +176,10 @@ export function PatientDashboardPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setActiveTab('profile')}
-              className="btn-secondary"
-            >
-              <Settings className="h-4 w-4" />
-              Settings
-            </button>
             <Link to="/doctors" className="btn-primary">
               <CalendarPlus className="h-4 w-4" />
               Book New Appointment
             </Link>
-            <button type="button" onClick={handleLogout} className="btn-secondary">
-              <LogOut className="h-4 w-4" />
-              Logout
-            </button>
           </div>
         </div>
       </section>
@@ -228,18 +208,6 @@ export function PatientDashboardPage() {
             }`}
           >
             Appointment History ({historyAppointments.length})
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('profile')}
-            className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
-              activeTab === 'profile'
-                ? 'bg-primary-600 text-white'
-                : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-navy-800'
-            }`}
-          >
-            <Settings className="h-4 w-4" />
-            Settings & Photo
           </button>
         </div>
 

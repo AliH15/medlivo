@@ -17,6 +17,7 @@ import { MainLayout } from '../../layouts/MainLayout';
 import { DoctorAvatar } from '../../components/DoctorAvatar';
 import { AvatarSettingsField } from '../../components/AvatarSettingsField';
 import { useAuth } from '../../hooks/useAuth';
+import { useRealtimeSubscription } from '../../hooks/useRealtimeSubscription';
 import {
   deleteDoctorAvailability,
   fetchDoctorDashboard,
@@ -101,6 +102,14 @@ export function DoctorDashboardPage() {
   useEffect(() => {
     loadDashboard();
   }, [loadDashboard]);
+
+  useRealtimeSubscription({
+    channelName: `doctor-appointments-${data?.doctor.id ?? 'none'}`,
+    table: 'appointments',
+    filter: data?.doctor.id ? `doctor_id=eq.${data.doctor.id}` : undefined,
+    enabled: Boolean(data?.doctor.id && session?.access_token),
+    onEvent: loadDashboard,
+  });
 
   async function handleAppointmentAction(
     appointmentId: string,

@@ -23,6 +23,7 @@ import {
 } from '../services/appointmentsService';
 import { AppointmentStatusBadge } from '../components/AppointmentStatusBadge';
 import { useAuth } from '../hooks/useAuth';
+import { useRealtimeSubscription } from '../hooks/useRealtimeSubscription';
 
 export function BookAppointmentPage() {
   const { id } = useParams<{ id: string }>();
@@ -139,6 +140,19 @@ export function BookAppointmentPage() {
       cancelled = true;
     };
   }, [doctor?.id, selectedDate]);
+
+  useRealtimeSubscription({
+    channelName: `booking-slots-${doctor?.id ?? 'none'}`,
+    table: 'appointments',
+    filter: doctor?.id ? `doctor_id=eq.${doctor.id}` : undefined,
+    enabled: Boolean(doctor?.id && selectedDate),
+    onEvent: () => {
+      if (!doctor?.id || !selectedDate) return;
+      fetchBookedSlots(doctor.id, selectedDate)
+        .then(setBookedSlots)
+        .catch(() => {});
+    },
+  });
 
   function handleDoctorChange(newDoctorId: string) {
     setSelectedDoctorId(newDoctorId);

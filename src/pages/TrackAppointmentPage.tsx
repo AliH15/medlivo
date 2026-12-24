@@ -14,6 +14,7 @@ import {
   type BookedAppointmentRecord,
 } from '../services/appointmentsService';
 import { AppointmentStatusBadge } from '../components/AppointmentStatusBadge';
+import { useRealtimeSubscription } from '../hooks/useRealtimeSubscription';
 import { formatDisplayDate } from '../utils/dateFormat';
 
 export function TrackAppointmentPage() {
@@ -54,6 +55,20 @@ export function TrackAppointmentPage() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useRealtimeSubscription({
+    channelName: `track-appointment-${record?.id ?? 'none'}`,
+    table: 'appointments',
+    filter: record?.id ? `id=eq.${record.id}` : undefined,
+    enabled: Boolean(record?.id),
+    onEvent: () => {
+      if (record?.appointment_code) {
+        trackAppointmentStatus(record.appointment_code)
+          .then(setRecord)
+          .catch(() => {});
+      }
+    },
+  });
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault();

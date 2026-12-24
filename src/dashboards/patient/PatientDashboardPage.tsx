@@ -14,6 +14,7 @@ import { MainLayout } from '../../layouts/MainLayout';
 import { DoctorAvatar } from '../../components/DoctorAvatar';
 import { AvatarSettingsField } from '../../components/AvatarSettingsField';
 import { useAuth } from '../../hooks/useAuth';
+import { useRealtimeSubscription } from '../../hooks/useRealtimeSubscription';
 import { supabase } from '../../lib/supabase';
 import {
   cancelMyAppointment,
@@ -69,6 +70,14 @@ export function PatientDashboardPage() {
   useEffect(() => {
     loadAppointments();
   }, [loadAppointments]);
+
+  useRealtimeSubscription({
+    channelName: `patient-appointments-${user?.id ?? 'anon'}`,
+    table: 'appointments',
+    filter: user?.id ? `patient_id=eq.${user.id}` : undefined,
+    enabled: Boolean(user?.id && session?.access_token),
+    onEvent: loadAppointments,
+  });
 
   const todayIso = new Date().toISOString().slice(0, 10);
 

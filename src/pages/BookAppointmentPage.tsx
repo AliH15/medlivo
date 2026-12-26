@@ -254,7 +254,7 @@ export function BookAppointmentPage() {
               Save your unique Appointment ID below to track status updates anytime.
             </p>
 
-            <div className="mt-6 rounded-2xl border border-primary-100 bg-primary-50/70 p-4 dark:border-primary-800/60 dark:bg-primary-950/60">
+            <div className="mt-6 rounded-2xl border border-primary-100 bg-primary-50/70 p-4 dark:border-primary-800/60 dark:bg-primary-900/50">
               <span className="text-xs font-semibold uppercase tracking-wider text-primary-700 dark:text-primary-300">
                 Unique Appointment ID
               </span>
